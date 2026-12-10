@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton is a valid recursive input, and the smallest full graph is the join of two singleton children.",
+      "clause": "connected-cograph",
+      "conclusion": "For each permitted graph and its refinement the claim is an exact per-graph rank-two spectral identity.",
+      "definitions": "The survey characterizes cographs by the absence of an induced four-vertex path and by construction from a singleton using unions and joins.",
+      "dependencies": "Section 1.1 gives the two cograph characterizations. The opening convention of Section 2 and Proposition 2.6 give the distance and connectivity context.",
+      "hypotheses": "The survey uses simple undirected connected graphs for distance matrices. The second eigenvalue requires at least two vertices, supplied by the two nonempty root children.",
+      "nonvacuity": "Joining two singleton leaves produces the connected two-vertex graph, so the full domain is inhabited.",
+      "quantifiers": "The theorem quantifies over every pair of child cotrees at the root. An arbitrary connected nontrivial cograph has such a binary refinement.",
+      "scope_and_credit": "The cograph domain belongs to Manna, Mandal and Tura. The recursive Lean encoding makes its connected and finite restrictions structural.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A child can be a leaf or a union subtree. Repeated labels after refinement are allowed and preserve all cross-child adjacencies.",
+      "clause": "binary-cotree",
+      "conclusion": "Grouping children under the same label preserves the represented cograph up to vertex relabelling and supplies the claimed tree data.",
+      "definitions": "The Boolean label is true for join and false for disjoint union. The vertex type is Unit at a leaf and the disjoint sum of the child vertex types at a branch.",
+      "dependencies": "Section 1.1 describes the canonical alternating cotree. Proposition 2.6 supplies a join decomposition for connected cographs of order at least two.",
+      "hypotheses": "Each arity above two can be refined with copies of the original operation because disjoint union and join are associative on the child vertex sets.",
+      "nonvacuity": "The join of one leaf and a union of two leaves gives a connected cograph with both operation labels present.",
+      "quantifiers": "Both children of every binary internal node range over the whole inductive cotree type. The theorem applies to every binary refinement at the join root.",
+      "scope_and_credit": "The survey supplies the cotree characterization. Binary same-label refinement is the representation chosen by the proposed formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal pair follows the same-child branches to a leaf and gives zero. A distinct pair at a union can use a two-edge path in the full graph.",
+      "clause": "leaf-distances",
+      "conclusion": "The recursively defined matrix entries agree with shortest-path distances in the full represented graph.",
+      "definitions": "The first separation occurs at the lowest common ancestor. At that ancestor a join gives distance one and a union gives distance two.",
+      "dependencies": "Section 1.1 identifies the adjacency from the join label. Proposition 2.6 and the distance rule preceding equation (1) supply the conversion to distances.",
+      "hypotheses": "The full tree has a join at its root. That connected-graph condition makes the diameter at most two even when a child induces a disconnected subgraph.",
+      "nonvacuity": "In the join of a leaf with a two-leaf union, the union leaves are at distance two and each is at distance one from the other root child.",
+      "quantifiers": "The recursive distance evaluates every ordered pair of leaves in the full tree. The branch rule applies upon the first separation of the two leaves.",
+      "scope_and_credit": "The diameter and adjacency-to-distance rule are from the survey. The lowest-common-ancestor recursion implements the rule for the selected cotree domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance matrix has zero diagonal. The transmission contributes the entire diagonal of the distance signless Laplacian.",
+      "clause": "distance-signless-matrix",
+      "conclusion": "The characteristic polynomial used for the spectral rank belongs to the real distance signless Laplacian of the graph encoded by the tree.",
+      "definitions": "Lean constructs the real distance matrix D and adds the diagonal matrix of its row sums, which implements the displayed definition of D superscript Q.",
+      "dependencies": "Section 2 defines D and the transmission before displaying D superscript Q as the sum of the transmission diagonal and D.",
+      "hypotheses": "Finiteness of cotree leaves gives a finite index type, and the full graph is connected so each entry represents a finite shortest-path distance.",
+      "nonvacuity": "The join of two leaves has positive off-diagonal distances and each of its two transmissions equals one.",
+      "quantifiers": "For each vertex u, transmission sums over every vertex v of the finite leaf type. The matrix has an entry for each ordered pair of those vertices.",
+      "scope_and_credit": "Manna, Mandal and Tura use the distance signless Laplacian in the source question. The separate ordinary signless Laplacian occurs in Theorem 10.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the root the outside set is empty and its sum is zero. A one-leaf subtree still receives the outside contributions accumulated on its path.",
+      "clause": "external-transmission",
+      "conclusion": "A single scalar shift suffices for the diagonal external transmission on the whole subtree.",
+      "definitions": "The input s is the sum of outside-leaf distances common to the subtree. The definition lets s range over real numbers as a polynomial parameter.",
+      "dependencies": "The cotree representation, the diameter-two distance rule, and the row-sum definition of transmission supply the interpretation of s.",
+      "hypotheses": "The leaf-to-outside-leaf distance is determined by an ancestor above the subtree, and that ancestor is shared as the inside leaf varies.",
+      "nonvacuity": "For either singleton child of a two-leaf join, the other child contributes one to the outside transmission.",
+      "quantifiers": "For any subtree and every leaf in it the contributions from all fixed leaves outside the subtree are the same.",
+      "scope_and_credit": "The paper asks for cotree data to give the eigenvalue. The external-transmission parameter is part of the candidate recurrence for that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For s equal to zero the pair becomes x and one. A leaf is a recursive base case inside a full tree whose order is at least two.",
+      "clause": "leaf-polynomials",
+      "conclusion": "The pair at a leaf is precisely the displayed shifted linear polynomial together with a unit second component.",
+      "definitions": "The first component is Polynomial.X minus the constant Polynomial.C s. The second component is the constant polynomial one.",
+      "dependencies": "The leaf case uses real polynomials, the zero self-distance, and the scalar shift from outside the subtree.",
+      "hypotheses": "A leaf is a single vertex and there are no distinct vertices in its subtree. Its total diagonal contribution to the shifted one-vertex matrix is s.",
+      "nonvacuity": "Each child of the smallest admissible root is a leaf, so the base rule is exercised immediately by an actual graph.",
+      "quantifiers": "The leaf case gives the pair for each real shift s in the recursive definition over finite cotrees.",
+      "scope_and_credit": "The leaf formula belongs to the proposed recurrence introduced for the survey question and is tied directly to the frozen definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The children may have unequal sizes, and each has at least one leaf. The formulas also apply unchanged when a child is a singleton.",
+      "clause": "child-shifts",
+      "conclusion": "The left call uses s plus c times n_R, while the right call uses s plus c times n_L, preserving the direction of the two shifts.",
+      "definitions": "The values n_L and n_R are the respective leaf counts. The cross-child distance c is one at a join and two at a union.",
+      "dependencies": "The recursive leafCount definition and the crossDistance definition provide the exact numerical inputs to the two calls.",
+      "hypotheses": "All pairs in opposite children have distance c in the full connected graph, so the added transmission is c times the opposite child size.",
+      "nonvacuity": "A one-leaf child and a two-leaf child at a join give different increments, which exercise the sibling-size distinction.",
+      "quantifiers": "At every branch the rule applies to both children, with one shift for every leaf in the left child and another for every leaf in the right.",
+      "scope_and_credit": "The sibling shifts implement the survey distance and transmission conventions in the proposed answer to the first clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both one-leaf children give constant R values equal to one. The difference and sum formulas still apply when the two child subtrees coincide.",
+      "clause": "combine-polynomials",
+      "conclusion": "The signs and factors in both components match the displayed pair, including the negative square term and the positive two-c term.",
+      "definitions": "The P component is the product of child P values minus c squared times the product of child R values. The R component uses two mixed products and adds twice c times the product of child R values.",
+      "dependencies": "The target uses multiplication and addition in Polynomial over the reals, with c squared and twice c embedded as constant polynomials.",
+      "hypotheses": "These operations use the same c and the same shifted child pairs specified by the preceding clause in the statement.",
+      "nonvacuity": "A two-leaf join already uses both formulas and specializes the first component to a quadratic in x.",
+      "quantifiers": "For every branch, the two output polynomials are formed from the four recursively computed child polynomials.",
+      "scope_and_credit": "The two-component polynomial recurrence is a specified candidate for answering the cotree clause. The survey provides the problem and gives related matrix descriptions in Section 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict and weak counts also admit a repeated rank-two value. Their combination forces x to occur as a root because the counts differ.",
+      "clause": "second-root",
+      "conclusion": "The common x is the second-largest real root of P_T and the second-largest matrix eigenvalue, both counted with algebraic multiplicity.",
+      "definitions": "The first component at root shift zero is P_T. The rank condition counts at most one multiset root strictly above x and at least two weakly above x.",
+      "dependencies": "Polynomial.roots is a multiset, and symmetry gives real characteristic roots for the matrix. The goal compares rank-two values using the two root multisets.",
+      "hypotheses": "The two nonempty children give at least two vertices. The symmetric real distance matrix and the transmission diagonal give a real symmetric matrix.",
+      "nonvacuity": "The join of two leaves has a real symmetric two-by-two distance signless Laplacian and therefore a defined second spectral value.",
+      "quantifiers": "For every join-rooted cotree there exists a real x satisfying the rank-two conditions for both the root recurrence polynomial and the matrix characteristic polynomial.",
+      "scope_and_credit": "This is Open Problem 14.6 first clause via a specified recurrence. Theorem 10.1 gives a twin-class spectral description and Theorem 10.2 gives the bound used by the separate second clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "050745d831f4e5ad0c00465cfc734cc1118562d5bf7b2a70d8c514f26e2602d9",
+  "repository": "lean4human/L4H-20261210-142634-F0A8-MannaMandalTuraCographCotreeSecondDistanceSignlessEigenvalue",
+  "reviewer_operation": "site-review-k42MbVBqsqFhI6YLc3_hkcGs97q2VNLTvBmvOzDzoFA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit starts from the first clause of Manna, Mandal and Tura’s Open Problem 14.6 and accounts for the full cograph domain, distances in the full connected graph, the signless transmission sum, all parts of the specified cotree recurrence, and the exact second eigenvalue with multiplicity. The first clause asks for a per-graph exact value and the proposed formula supplies a computable polynomial from the tree. The Lean conclusion compares the two ranks directly. Characteristic-polynomial equality is a sufficient proof strategy for this conclusion. Theorem 10.1 is background on twin classes and the quotient, and Theorem 10.2 supplies the starting bound for the next independent clause.",
+  "source_digest": "5753413a3d715adc82241ac93d22df4ebab39c1558bc81390d1ee51c5954bc79",
+  "target_id": "proposition"
+}
