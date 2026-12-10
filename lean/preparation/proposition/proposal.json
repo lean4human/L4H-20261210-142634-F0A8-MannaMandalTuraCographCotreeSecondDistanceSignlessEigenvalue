@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite, simple, connected cograph on $n\\ge 2$ vertices. A cograph has no induced path on four vertices. Its cotree has the vertices as leaves and labels each internal node by disjoint union or join. A join adds all edges between the child graphs. Refine any node of arity greater than two by binary nodes with the same label. The resulting binary tree $T$ has a join at its root.",
+      "id": "connected-cograph",
+      "lean_fragment": "def wishpool_target_prop : Prop := by\n  classical\n  exact ∀ left right : MannaMandalTuraProblem146.Cotree,\n    let tree := MannaMandalTuraProblem146.Cotree.branch true left right\n    ∃ x : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a finite, simple, connected cograph on $n\\ge 2$ vertices. A cograph has no induced path on four vertices. Its cotree has the vertices as leaves and labels each internal node by disjoint union or join. A join adds all edges between the child graphs. Refine any node of arity greater than two by binary nodes with the same label. The resulting binary tree $T$ has a join at its root.",
+      "id": "binary-cotree",
+      "lean_fragment": "/-- A binary refinement of a cotree, with `true` for join and `false` for union. -/\ninductive MannaMandalTuraProblem146.Cotree where\n  | leaf\n  | branch (isJoin : Bool) (left right : MannaMandalTuraProblem146.Cotree)\n\n/-- The vertices of the represented graph are the leaves. -/\ndef MannaMandalTuraProblem146.Cotree.Vertex : MannaMandalTuraProblem146.Cotree → Type\n  | .leaf => Unit\n  | .branch _ left right =>\n      MannaMandalTuraProblem146.Cotree.Vertex left ⊕ MannaMandalTuraProblem146.Cotree.Vertex right",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph has diameter at most two. For distinct leaves $u,v$, their distance is $1$ if their lowest common ancestor is a join and $2$ if it is a union. Order the eigenvalues as $\\theta_1\\ge\\theta_2\\ge\\cdots\\ge\\theta_n$, counted with multiplicity.",
+      "id": "leaf-distances",
+      "lean_fragment": "/-- Distances across the two children, measured in the full join-rooted graph. -/\nnoncomputable def MannaMandalTuraProblem146.crossDistance (isJoin : Bool) : ℝ :=\n  if isJoin then 1 else 2\n\n/-- For distinct leaves the lowest common ancestor gives distance one or two. -/\nnoncomputable def MannaMandalTuraProblem146.Cotree.distance :\n    (tree : MannaMandalTuraProblem146.Cotree) → tree.Vertex → tree.Vertex → ℝ\n  | .leaf, _, _ => 0\n  | .branch _ left _, .inl u, .inl v => MannaMandalTuraProblem146.Cotree.distance left u v\n  | .branch _ _ right, .inr u, .inr v => MannaMandalTuraProblem146.Cotree.distance right u v\n  | .branch isJoin _ _, .inl _, .inr _ => MannaMandalTuraProblem146.crossDistance isJoin\n  | .branch isJoin _ _, .inr _, .inl _ => MannaMandalTuraProblem146.crossDistance isJoin",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D(G)_{uv}=d_G(u,v)$ for shortest-path distance, with $d_G(u,u)=0$, and set\n$$\n\\operatorname{Tr}(u)=\\sum_v d_G(u,v),\\qquad\nD^Q(G)=\\operatorname{diag}\\bigl(\\operatorname{Tr}(u)\\bigr)+D(G).\n$$",
+      "id": "distance-signless-matrix",
+      "lean_fragment": "/-- The distance matrix plus the diagonal of its row sums. -/\nnoncomputable def MannaMandalTuraProblem146.distanceSignlessLaplacian\n    (tree : MannaMandalTuraProblem146.Cotree) : Matrix tree.Vertex tree.Vertex ℝ := by\n  classical\n  let D : Matrix tree.Vertex tree.Vertex ℝ := fun u v => tree.distance u v\n  exact Matrix.diagonal (fun u => Finset.univ.sum (fun v : tree.Vertex => D u v)) + D",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a subtree $U$, let $s$ denote the total distance from one of its leaves to the leaves outside $U$, which is the same for every leaf of $U$. At a leaf, set $F(U,s)=(x-s,1)$. At an internal node $U$ with children $L,R$ of sizes $n_L,n_R$, take $c=1$ at a join and $c=2$ at a union, and set",
+      "id": "external-transmission",
+      "lean_fragment": "/-- The cotree recurrence at external transmission `s`, returning `(P, R)`. -/\nnoncomputable def MannaMandalTuraProblem146.Cotree.polynomials :\n    MannaMandalTuraProblem146.Cotree → ℝ → Polynomial ℝ × Polynomial ℝ\n  | .leaf, s => (Polynomial.X - Polynomial.C s, 1)\n  | .branch isJoin left right, s =>\n      let c := MannaMandalTuraProblem146.crossDistance isJoin\n      let (leftP, leftR) := MannaMandalTuraProblem146.Cotree.polynomials left (s + c * (right.leafCount : ℝ))\n      let (rightP, rightR) := MannaMandalTuraProblem146.Cotree.polynomials right (s + c * (left.leafCount : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a subtree $U$, let $s$ denote the total distance from one of its leaves to the leaves outside $U$, which is the same for every leaf of $U$. At a leaf, set $F(U,s)=(x-s,1)$. At an internal node $U$ with children $L,R$ of sizes $n_L,n_R$, take $c=1$ at a join and $c=2$ at a union, and set",
+      "id": "leaf-polynomials",
+      "lean_fragment": "noncomputable def MannaMandalTuraProblem146.Cotree.polynomials :\n    MannaMandalTuraProblem146.Cotree → ℝ → Polynomial ℝ × Polynomial ℝ\n  | .leaf, s => (Polynomial.X - Polynomial.C s, 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a subtree $U$, let $s$ denote the total distance from one of its leaves to the leaves outside $U$, which is the same for every leaf of $U$. At a leaf, set $F(U,s)=(x-s,1)$. At an internal node $U$ with children $L,R$ of sizes $n_L,n_R$, take $c=1$ at a join and $c=2$ at a union, and set\n$$\n(P_L,R_L)=F(L,s+c n_R),\\qquad\n(P_R,R_R)=F(R,s+c n_L),\n$$",
+      "id": "child-shifts",
+      "lean_fragment": "  | .branch isJoin left right, s =>\n      let c := MannaMandalTuraProblem146.crossDistance isJoin\n      let (leftP, leftR) := MannaMandalTuraProblem146.Cotree.polynomials left (s + c * (right.leafCount : ℝ))\n      let (rightP, rightR) := MannaMandalTuraProblem146.Cotree.polynomials right (s + c * (left.leafCount : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(U,s)=\\bigl(P_LP_R-c^2R_LR_R,\\,\nR_LP_R+P_LR_R+2cR_LR_R\\bigr).\n$$",
+      "id": "combine-polynomials",
+      "lean_fragment": "      (leftP * rightP - Polynomial.C (c ^ 2) * leftR * rightR,\n        leftR * rightP + leftP * rightR + Polynomial.C (2 * c) * leftR * rightR)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $(P_T,R_T)=F(T,0)$. Show that $\\theta_2(D^Q(G))$ is the second-largest real root of $P_T$, counting multiplicities.",
+      "id": "second-root",
+      "lean_fragment": "def MannaMandalTuraProblem146.IsSecondLargestRoot (p : Polynomial ℝ) (x : ℝ) : Prop := by\n  classical\n  exact (p.roots.filter (fun y => x < y)).card ≤ 1 ∧\n    2 ≤ (p.roots.filter (fun y => x ≤ y)).card\n\n/-- Open Problem 14.6, first clause. Every join-rooted cotree gives the exact\nsecond-largest distance signless Laplacian eigenvalue by the stated recurrence. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ left right : MannaMandalTuraProblem146.Cotree,\n    let tree := MannaMandalTuraProblem146.Cotree.branch true left right\n    ∃ x : ℝ,\n      MannaMandalTuraProblem146.IsSecondLargestRoot (tree.polynomials 0).1 x ∧\n      MannaMandalTuraProblem146.IsSecondLargestRoot\n        (MannaMandalTuraProblem146.distanceSignlessLaplacian tree).charpoly x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c0085a681f759f5090e3a6a2e943eb235bbfedcb",
+  "reading": {
+    "en": {
+      "contribution": "A proof must show that the explicitly defined root polynomial and the distance signless Laplacian characteristic polynomial have the same second-largest real root, counted with multiplicity.",
+      "credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura asked the cotree question in arXiv:2611.06981v1, Open Problem 14.6, printed page 23. The recurrence is the chosen answer form for this formal target.",
+      "motivation": "The proposed recurrence computes the rank-two distance signless Laplacian eigenvalue directly from the union and join structure of a connected cograph.",
+      "statement": "Determine the exact value of $\\theta_2(D^Q(G))$ from the cotree. The Lean target asks for the correctness of the following polynomial recurrence.\n\nFor a subtree $U$, let $s$ denote the total distance from one of its leaves to the leaves outside $U$, which is the same for every leaf of $U$. At a leaf, set $F(U,s)=(x-s,1)$. At an internal node $U$ with children $L,R$ of sizes $n_L,n_R$, take $c=1$ at a join and $c=2$ at a union, and set\n$$\n(P_L,R_L)=F(L,s+c n_R),\\qquad\n(P_R,R_R)=F(R,s+c n_L),\n$$\n$$\nF(U,s)=\\bigl(P_LP_R-c^2R_LR_R,\\,\nR_LP_R+P_LR_R+2cR_LR_R\\bigr).\n$$\n\nWrite $(P_T,R_T)=F(T,0)$. Show that $\\theta_2(D^Q(G))$ is the second-largest real root of $P_T$, counting multiplicities.",
+      "title": "The second-largest distance signless Laplacian eigenvalue from the cotree (Open Problem 14.6)"
+    },
+    "zh": {
+      "contribution": "证明需把根处递推的第一分量与距离无符号拉普拉斯的特征多项式联系起来，建立二者计入重数的第二大实根相同。",
+      "credit": "Pallabi Manna、Santanu Mandal 和 Fernando C. Tura 在 arXiv:2611.06981v1 印刷第 23 页的开放问题 14.6 提出分解树问题。本次形式化为其首项选定题面所示递推。",
+      "motivation": "连通余图的分解树只记录不交并与联结。题面给出的多项式递推利用这些结构信息逐图确定距离无符号拉普拉斯的第二大特征值。",
+      "statement": "用 cotree 确定 $\\theta_2(D^Q(G))$ 的精确值。Lean 目标要求证明下面的多项式递推给出该值。\n\n对一棵子树 $U$，令 $s$ 为其中任一叶子到 $U$ 外所有叶子的距离之和。这个和对 $U$ 内各叶子相同。若 $U$ 是叶子，置 $F(U,s)=(x-s,1)$。若 $U$ 有子树 $L,R$，各有 $n_L,n_R$ 个叶子，则在联结结点取 $c=1$，在不交并结点取 $c=2$，并置\n$$\n(P_L,R_L)=F(L,s+c n_R),\\qquad\n(P_R,R_R)=F(R,s+c n_L),\n$$\n$$\nF(U,s)=\\bigl(P_LP_R-c^2R_LR_R,\\,\nR_LP_R+P_LR_R+2cR_LR_R\\bigr).\n$$\n\n记 $(P_T,R_T)=F(T,0)$。证明 $\\theta_2(D^Q(G))$ 等于 $P_T$ 的第二大实根，重根按重数计。",
+      "title": "由 cotree 确定余图距离无符号拉普拉斯的第二大特征值（开放问题 14.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142634-F0A8-MannaMandalTuraCographCotreeSecondDistanceSignlessEigenvalue",
+  "review_scope": {
+    "boundary_cases": "The smallest graph is the join of two singleton cotrees. A recursive subtree may have a union root. The order statistics allow repeated real eigenvalues.",
+    "correspondence": {
+      "conclusion": "Compute the specified pair at the root with shift zero. The second-largest real root of its first component must equal the second-largest eigenvalue of the distance signless Laplacian with multiplicity.",
+      "correspondence": "The frozen Lean proposition requires one common rank-two value in the real root multisets for the recursively computed polynomial and the real matrix characteristic polynomial.",
+      "definitions": "Section 1.1 gives the cograph cotree. Section 2 defines distance, transmission and the signless sum. Proposition 2.6 and equation (1) justify the lowest-common-ancestor distances.",
+      "hypotheses": "Use the survey’s connected simple undirected distance-matrix convention and require at least two vertices. Quantification over binary trees with a join root covers precisely this graph class up to relabelling.",
+      "reviewer": "site-review-k42MbVBqsqFhI6YLc3_hkcGs97q2VNLTvBmvOzDzoFA",
+      "scope": "This is the first clause in the selected version, with a specific proposed formula for the exact value. The next clause asks for a stronger bound and the later clauses concern different invariants or graph subclasses.",
+      "source_statement": "Open Problem 14.6 on printed page 23 first asks for the sharp value of the second-largest distance signless Laplacian eigenvalue of a cograph in terms of the cotree."
+    },
+    "dependencies": "The graph correspondence uses Section 1.1, Section 2, Proposition 2.6 and equation (1). The matrix root interpretation uses real symmetry and algebraic multiplicity.",
+    "domains": "Finite connected simple cographs of order at least two, represented by all join-rooted binary cotree refinements, with real polynomials and real matrix entries.",
+    "nonvacuity": "The two-leaf join is an admissible cotree and provides a two-dimensional symmetric real matrix with a second eigenvalue. Both branch labels occur in the three-vertex path representation.",
+    "preparer": "site-publication-c0085a681f759f5090e3a6a2e943eb235bbfedcb",
+    "reviewer": "site-review-k42MbVBqsqFhI6YLc3_hkcGs97q2VNLTvBmvOzDzoFA",
+    "source_sha256": "5753413a3d715adc82241ac93d22df4ebab39c1558bc81390d1ee51c5954bc79",
+    "target_digest": "3a50ec168238ca149201f9ca8053b323b55ef79b0cfd99b609804726d1f77708"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "Open Problem 14.6 (Distance signless Laplacian), §14, printed p. 23, first clause on the exact value of the second-largest eigenvalue in terms of the cotree.",
+    "path": "README.md",
+    "prior_credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the cotree question and established the local-plus-quotient description and the upper bound in Theorems 10.1 and 10.2. The polynomial recurrence specifies the proposed Lean target for the first clause.",
+    "revision": "c0085a681f759f5090e3a6a2e943eb235bbfedcb",
+    "sha256": "5753413a3d715adc82241ac93d22df4ebab39c1558bc81390d1ee51c5954bc79"
+  },
+  "source_digest": "5753413a3d715adc82241ac93d22df4ebab39c1558bc81390d1ee51c5954bc79",
+  "sources": {
+    "README.md": {
+      "sha256": "5753413a3d715adc82241ac93d22df4ebab39c1558bc81390d1ee51c5954bc79"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A binary refinement of a cotree, with `true` for join and `false` for union. -/\ninductive MannaMandalTuraProblem146.Cotree where\n  | leaf\n  | branch (isJoin : Bool) (left right : MannaMandalTuraProblem146.Cotree)\n\n/-- The vertices of the represented graph are the leaves. -/\ndef MannaMandalTuraProblem146.Cotree.Vertex : MannaMandalTuraProblem146.Cotree → Type\n  | .leaf => Unit\n  | .branch _ left right =>\n      MannaMandalTuraProblem146.Cotree.Vertex left ⊕ MannaMandalTuraProblem146.Cotree.Vertex right\n\nnoncomputable def MannaMandalTuraProblem146.Cotree.vertexFintype :\n    (tree : MannaMandalTuraProblem146.Cotree) → Fintype tree.Vertex\n  | .leaf => (inferInstance : Fintype Unit)\n  | .branch _ left right => by\n      change Fintype (left.Vertex ⊕ right.Vertex)\n      letI := MannaMandalTuraProblem146.Cotree.vertexFintype left\n      letI := MannaMandalTuraProblem146.Cotree.vertexFintype right\n      infer_instance\n\nnoncomputable instance MannaMandalTuraProblem146.instFintypeVertex\n    (tree : MannaMandalTuraProblem146.Cotree) : Fintype tree.Vertex := tree.vertexFintype\n\ndef MannaMandalTuraProblem146.Cotree.leafCount : MannaMandalTuraProblem146.Cotree → ℕ\n  | .leaf => 1\n  | .branch _ left right =>\n      MannaMandalTuraProblem146.Cotree.leafCount left + MannaMandalTuraProblem146.Cotree.leafCount right\n\n/-- Distances across the two children, measured in the full join-rooted graph. -/\nnoncomputable def MannaMandalTuraProblem146.crossDistance (isJoin : Bool) : ℝ :=\n  if isJoin then 1 else 2\n\n/-- For distinct leaves the lowest common ancestor gives distance one or two. -/\nnoncomputable def MannaMandalTuraProblem146.Cotree.distance :\n    (tree : MannaMandalTuraProblem146.Cotree) → tree.Vertex → tree.Vertex → ℝ\n  | .leaf, _, _ => 0\n  | .branch _ left _, .inl u, .inl v => MannaMandalTuraProblem146.Cotree.distance left u v\n  | .branch _ _ right, .inr u, .inr v => MannaMandalTuraProblem146.Cotree.distance right u v\n  | .branch isJoin _ _, .inl _, .inr _ => MannaMandalTuraProblem146.crossDistance isJoin\n  | .branch isJoin _ _, .inr _, .inl _ => MannaMandalTuraProblem146.crossDistance isJoin\n\n/-- The distance matrix plus the diagonal of its row sums. -/\nnoncomputable def MannaMandalTuraProblem146.distanceSignlessLaplacian\n    (tree : MannaMandalTuraProblem146.Cotree) : Matrix tree.Vertex tree.Vertex ℝ := by\n  classical\n  let D : Matrix tree.Vertex tree.Vertex ℝ := fun u v => tree.distance u v\n  exact Matrix.diagonal (fun u => Finset.univ.sum (fun v : tree.Vertex => D u v)) + D\n\n/-- The cotree recurrence at external transmission `s`, returning `(P, R)`. -/\nnoncomputable def MannaMandalTuraProblem146.Cotree.polynomials :\n    MannaMandalTuraProblem146.Cotree → ℝ → Polynomial ℝ × Polynomial ℝ\n  | .leaf, s => (Polynomial.X - Polynomial.C s, 1)\n  | .branch isJoin left right, s =>\n      let c := MannaMandalTuraProblem146.crossDistance isJoin\n      let (leftP, leftR) := MannaMandalTuraProblem146.Cotree.polynomials left (s + c * (right.leafCount : ℝ))\n      let (rightP, rightR) := MannaMandalTuraProblem146.Cotree.polynomials right (s + c * (left.leafCount : ℝ))\n      (leftP * rightP - Polynomial.C (c ^ 2) * leftR * rightR,\n        leftR * rightP + leftP * rightR + Polynomial.C (2 * c) * leftR * rightR)\n\n/-- Second-largest real root, with each occurrence counted by its multiplicity. -/\ndef MannaMandalTuraProblem146.IsSecondLargestRoot (p : Polynomial ℝ) (x : ℝ) : Prop := by\n  classical\n  exact (p.roots.filter (fun y => x < y)).card ≤ 1 ∧\n    2 ≤ (p.roots.filter (fun y => x ≤ y)).card\n\n/-- Open Problem 14.6, first clause. Every join-rooted cotree gives the exact\nsecond-largest distance signless Laplacian eigenvalue by the stated recurrence. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ left right : MannaMandalTuraProblem146.Cotree,\n    let tree := MannaMandalTuraProblem146.Cotree.branch true left right\n    ∃ x : ℝ,\n      MannaMandalTuraProblem146.IsSecondLargestRoot (tree.polynomials 0).1 x ∧\n      MannaMandalTuraProblem146.IsSecondLargestRoot\n        (MannaMandalTuraProblem146.distanceSignlessLaplacian tree).charpoly x\n",
+    "state": "preparing",
+    "target_digest": "3a50ec168238ca149201f9ca8053b323b55ef79b0cfd99b609804726d1f77708"
+  },
+  "target_id": "proposition"
+}
