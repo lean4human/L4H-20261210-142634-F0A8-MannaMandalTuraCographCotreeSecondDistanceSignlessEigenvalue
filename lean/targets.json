@@ -24,6 +24,30 @@
           "value": "该递推逐层合并子树，给出每个连通余图的距离无符号拉普拉斯第二大特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest graph is the join of two singleton cotrees. A recursive subtree may have a union root. The order statistics allow repeated real eigenvalues.",
+        "correspondence": {
+          "conclusion": "Compute the specified pair at the root with shift zero. The second-largest real root of its first component must equal the second-largest eigenvalue of the distance signless Laplacian with multiplicity.",
+          "correspondence": "The frozen Lean proposition requires one common rank-two value in the real root multisets for the recursively computed polynomial and the real matrix characteristic polynomial.",
+          "definitions": "Section 1.1 gives the cograph cotree. Section 2 defines distance, transmission and the signless sum. Proposition 2.6 and equation (1) justify the lowest-common-ancestor distances.",
+          "hypotheses": "Use the survey’s connected simple undirected distance-matrix convention and require at least two vertices. Quantification over binary trees with a join root covers precisely this graph class up to relabelling.",
+          "reviewer": "site-review-k42MbVBqsqFhI6YLc3_hkcGs97q2VNLTvBmvOzDzoFA",
+          "scope": "This is the first clause in the selected version, with a specific proposed formula for the exact value. The next clause asks for a stronger bound and the later clauses concern different invariants or graph subclasses.",
+          "source_statement": "Open Problem 14.6 on printed page 23 first asks for the sharp value of the second-largest distance signless Laplacian eigenvalue of a cograph in terms of the cotree."
+        },
+        "dependencies": "The graph correspondence uses Section 1.1, Section 2, Proposition 2.6 and equation (1). The matrix root interpretation uses real symmetry and algebraic multiplicity.",
+        "domains": "Finite connected simple cographs of order at least two, represented by all join-rooted binary cotree refinements, with real polynomials and real matrix entries.",
+        "evidence": {
+          "audit_sha256": "0f466f16a28eb406349cf35cc0aedb194e4969c363d3ae981148efe5515b4a21",
+          "owner_pull_request": 1,
+          "proposal_sha256": "050745d831f4e5ad0c00465cfc734cc1118562d5bf7b2a70d8c514f26e2602d9"
+        },
+        "nonvacuity": "The two-leaf join is an admissible cotree and provides a two-dimensional symmetric real matrix with a second eigenvalue. Both branch labels occur in the three-vertex path representation.",
+        "preparer": "site-publication-c0085a681f759f5090e3a6a2e943eb235bbfedcb",
+        "reviewer": "site-review-k42MbVBqsqFhI6YLc3_hkcGs97q2VNLTvBmvOzDzoFA",
+        "source_sha256": "5753413a3d715adc82241ac93d22df4ebab39c1558bc81390d1ee51c5954bc79",
+        "target_digest": "3a50ec168238ca149201f9ca8053b323b55ef79b0cfd99b609804726d1f77708"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "c0085a681f759f5090e3a6a2e943eb235bbfedcb",
         "sha256": "5753413a3d715adc82241ac93d22df4ebab39c1558bc81390d1ee51c5954bc79"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a50ec168238ca149201f9ca8053b323b55ef79b0cfd99b609804726d1f77708"
     }
   }
