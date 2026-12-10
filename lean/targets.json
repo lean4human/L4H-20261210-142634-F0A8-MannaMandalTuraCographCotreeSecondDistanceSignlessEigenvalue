@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142634-F0A8-MannaMandalTuraCographCotreeSecondDistanceSignlessEigenvalue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact value of $\\theta_2(D^Q(G))$ from the cotree. The Lean target asks for the correctness of the following polynomial recurrence.\n\nFor a subtree $U$, let $s$ denote the total distance from one of its leaves to the leaves outside $U$, which is the same for every leaf of $U$. At a leaf, set $F(U,s)=(x-s,1)$. At an internal node $U$ with children $L,R$ of sizes $n_L,n_R$, take $c=1$ at a join and $c=2$ at a union, and set\n$$\n(P_L,R_L)=F(L,s+c n_R),\\qquad\n(P_R,R_R)=F(R,s+c n_L),\n$$\n$$\nF(U,s)=\\bigl(P_LP_R-c^2R_LR_R,\\,\nR_LP_R+P_LR_R+2cR_LR_R\\bigr).\n$$\n\nWrite $(P_T,R_T)=F(T,0)$. Show that $\\theta_2(D^Q(G))$ is the second-largest real root of $P_T$, counting multiplicities.",
+          "title": "The second-largest distance signless Laplacian eigenvalue from the cotree (Open Problem 14.6)",
+          "value": "The recurrence computes the exact second-largest eigenvalue for each connected cograph by combining its child cotrees."
+        },
+        "zh": {
+          "statement": "用 cotree 确定 $\\theta_2(D^Q(G))$ 的精确值。Lean 目标要求证明下面的多项式递推给出该值。\n\n对一棵子树 $U$，令 $s$ 为其中任一叶子到 $U$ 外所有叶子的距离之和。这个和对 $U$ 内各叶子相同。若 $U$ 是叶子，置 $F(U,s)=(x-s,1)$。若 $U$ 有子树 $L,R$，各有 $n_L,n_R$ 个叶子，则在联结结点取 $c=1$，在不交并结点取 $c=2$，并置\n$$\n(P_L,R_L)=F(L,s+c n_R),\\qquad\n(P_R,R_R)=F(R,s+c n_L),\n$$\n$$\nF(U,s)=\\bigl(P_LP_R-c^2R_LR_R,\\,\nR_LP_R+P_LR_R+2cR_LR_R\\bigr).\n$$\n\n记 $(P_T,R_T)=F(T,0)$。证明 $\\theta_2(D^Q(G))$ 等于 $P_T$ 的第二大实根，重根按重数计。",
+          "title": "由 cotree 确定余图距离无符号拉普拉斯的第二大特征值（开放问题 14.6）",
+          "value": "该递推逐层合并子树，给出每个连通余图的距离无符号拉普拉斯第二大特征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "Open Problem 14.6 (Distance signless Laplacian), §14, printed p. 23, first clause on the exact value of the second-largest eigenvalue in terms of the cotree.",
+        "path": "README.md",
+        "prior_credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the cotree question and established the local-plus-quotient description and the upper bound in Theorems 10.1 and 10.2. The polynomial recurrence specifies the proposed Lean target for the first clause.",
+        "revision": "c0085a681f759f5090e3a6a2e943eb235bbfedcb",
+        "sha256": "5753413a3d715adc82241ac93d22df4ebab39c1558bc81390d1ee51c5954bc79"
+      },
+      "state": "preparing",
+      "target_digest": "3a50ec168238ca149201f9ca8053b323b55ef79b0cfd99b609804726d1f77708"
+    }
+  }
 }
